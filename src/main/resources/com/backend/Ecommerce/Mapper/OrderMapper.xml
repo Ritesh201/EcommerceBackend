@@ -5,16 +5,16 @@
 <mapper namespace="com.backend.Ecommerce.Mapper.OrderMapper">
 
     <insert id="addOrderProducts" parameterType="com.backend.Ecommerce.model.Order">
-        insert into ecomproject.order_items(product_id,quantity,price,order_id)
+        insert into "EcommerceBackendDb".order_items(product_id,quantity,price,order_id)
         VALUES(#{product},#{quantity},#{price},#{orderId});
     </insert>
 
     <insert id="insertOrder" useGeneratedKeys="true" keyProperty="orderId">
-        INSERT INTO ecomproject.orders (customer_id)
+        INSERT INTO "EcommerceBackendDb".orders (customer_id)
         VALUES (#{customerId})
     </insert>
     <update id="addTotalAmount">
-        update ecomproject.orders
+        update "EcommerceBackendDb".orders
         set totalamount=#{amount}
         where order_id=#{orderId}
     </update>
@@ -27,9 +27,9 @@
             o.totalamount as amount,
             oi.quantity as quantity,
             o.order_date as date
-        FROM ecomproject.orders o
-        JOIN ecomproject.order_items oi ON o.order_id = oi.order_id
-        JOIN ecomproject.product p ON oi.product_id = p.id
+        FROM "EcommerceBackendDb".orders o
+        JOIN "EcommerceBackendDb".order_items oi ON o.order_id = oi.order_id
+        JOIN "EcommerceBackendDb".product p ON oi.product_id = p.id
         ORDER BY o.order_date DESC;
     </select>
 
@@ -41,9 +41,9 @@
         o.totalamount as amount,
         oi.quantity as quantity,
         o.order_date as date
-        FROM ecomproject.orders o
-        JOIN ecomproject.order_items oi ON o.order_id = oi.order_id
-        JOIN ecomproject.product p ON oi.product_id = p.id
+        FROM "EcommerceBackendDb".orders o
+        JOIN "EcommerceBackendDb".order_items oi ON o.order_id = oi.order_id
+        JOIN "EcommerceBackendDb".product p ON oi.product_id = p.id
 
         where o.customer_id=#{userId}
         ORDER BY o.order_date DESC;
