@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.backend.Ecommerce.Mapper.OrderMapper">
+
+    <insert id="addOrderProducts" parameterType="com.backend.Ecommerce.model.Order">
+        insert into ecomproject.order_items(product_id,quantity,price,order_id)
+        VALUES(#{product},#{quantity},#{price},#{orderId});
+    </insert>
+
+    <insert id="insertOrder" useGeneratedKeys="true" keyProperty="orderId">
+        INSERT INTO ecomproject.orders (customer_id)
+        VALUES (#{customerId})
+    </insert>
+    <update id="addTotalAmount">
+        update ecomproject.orders
+        set totalamount=#{amount}
+        where order_id=#{orderId}
+    </update>
+
+    <select id="getOrders" resultType="com.backend.Ecommerce.model.Orderbook">
+        SELECT
+            p.name as name,
+            oi.price as price,
+            p.image as image,
+            o.totalamount as amount,
+            oi.quantity as quantity,
+            o.order_date as date
+        FROM ecomproject.orders o
+        JOIN ecomproject.order_items oi ON o.order_id = oi.order_id
+        JOIN ecomproject.product p ON oi.product_id = p.id
+        ORDER BY o.order_date DESC;
+    </select>
+
+    <select id="getOrdersByUserId" parameterType="String" resultType="com.backend.Ecommerce.model.Orderbook">
+        SELECT
+        p.name as name,
+        oi.price as price,
+        p.image as image,
+        o.totalamount as amount,
+        oi.quantity as quantity,
+        o.order_date as date
+        FROM ecomproject.orders o
+        JOIN ecomproject.order_items oi ON o.order_id = oi.order_id
+        JOIN ecomproject.product p ON oi.product_id = p.id
+
+        where o.customer_id=#{userId}
+        ORDER BY o.order_date DESC;
+    </select>
+
+</mapper>
