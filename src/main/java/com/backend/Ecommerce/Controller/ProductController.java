@@ -2,21 +2,9 @@ package com.backend.Ecommerce.Controller;
 
 import com.backend.Ecommerce.Service.ProductService;
 import com.backend.Ecommerce.model.Product;
-import jakarta.annotation.Resource;
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.UrlResource;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.net.MalformedURLException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
-@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/product")
 public class ProductController {
@@ -29,7 +17,8 @@ public class ProductController {
 
     @GetMapping("/get")
     public List<Product> getProducts() {
-        return productService.getProducts();
+        List<Product> products=productService.getProducts();
+        return products;
     }
 
     @PostMapping("/update")
