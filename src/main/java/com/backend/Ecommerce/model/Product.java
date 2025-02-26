@@ -14,5 +14,7 @@ public class Product {
     public String name;
     public Integer price;
     public String image;
+    public String company;
+    public String category;
 
 }
