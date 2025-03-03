@@ -25,15 +25,19 @@ public class ProductController {
     public void updateProduct(      @RequestParam("id") int id,
                                     @RequestParam("name") String name,
                                     @RequestParam("price") Integer price,
+                                    @RequestParam("company") String company,
+                                    @RequestParam("category") String category,
                                     @RequestParam(value = "image",required = false) MultipartFile image) {
-        productService.updateProduct(id,name,price,image);
+        productService.updateProduct(id,name,price,company,category,image);
     }
 
     @PostMapping("/add")
     public void addProduct(@RequestParam("name") String name,
                            @RequestParam("price") Integer price,
+                           @RequestParam("company") String company,
+                           @RequestParam("category") String category,
                            @RequestParam(value = "image",required = false) MultipartFile image) {
-        productService.addProduct(name,price,image);
+        productService.addProduct(name,price,company,category,image);
     }
 
 }

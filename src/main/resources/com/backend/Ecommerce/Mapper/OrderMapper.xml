@@ -22,6 +22,7 @@
     <select id="getOrders" resultType="com.backend.Ecommerce.model.Orderbook">
         SELECT
             p.name as name,
+            o.order_id as orderId,
             oi.price as price,
             p.image as image,
             o.totalamount as amount,
@@ -38,6 +39,7 @@
     <select id="getOrdersByUserId" parameterType="String" resultType="com.backend.Ecommerce.model.Orderbook">
         SELECT
         p.name as name,
+        o.order_id as orderId,
         oi.price as price,
         p.image as image,
         o.totalamount as amount,
