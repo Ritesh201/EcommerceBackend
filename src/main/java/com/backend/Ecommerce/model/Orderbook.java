@@ -18,4 +18,5 @@ public class Orderbook {
     int amount;
     String date;
     String user;
+    String orderId;
 }
