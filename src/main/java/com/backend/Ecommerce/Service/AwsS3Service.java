@@ -19,7 +19,7 @@ public class AwsS3Service {
 
     @Value("${cloud.aws.s3.bucket}")
     private String bucketName;
-    BasicAWSCredentials awsCredentials = new BasicAWSCredentials("AKIAWNHTHVWD2R4ETRPY", "n7EmBjEztxRdOSDREAB2qrkK20DP6Cm8srrLZ0uO");
+    BasicAWSCredentials awsCredentials = new BasicAWSCredentials("temp", "temp");
     public AwsS3Service() {
         this.s3Client = AmazonS3ClientBuilder.standard()
                 .withCredentials(new AWSStaticCredentialsProvider(awsCredentials))
